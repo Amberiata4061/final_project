@@ -75,10 +75,6 @@ TEMPLATE:
 	
 - Which resources did I use:
 	UCSC Xena website
-------------------------------------------------------------------
-
-
-Ik moet een uitbreiding maken voor de PCA. Het doel van dit onderzoek is om echt goed kennis te maken met PCA en daarna vervolgens ook de PCA steeds verder uit te breiden. Mijn plan nu is om de PCA van deze twee datasets af te maken. Ik wil grafieken en interpretatie afhebben voor vrijdag. Daarna wil in een tweede dataset vinden. Of combinatie van datasets. Om daar ook PCA op los te laten, om te kijken of ik soortgelijke resultaten krijg - daarmee de robuustheid van mijn PCA checken. 
 
 ------------------------------------------------------------------
 
@@ -170,11 +166,99 @@ Ik moet een uitbreiding maken voor de PCA. Het doel van dit onderzoek is om echt
 	Principal component analysis based methods in bioinformatics studies (2011)
 
 
+------------------------------------------------------------------
+
+04-12-26
+
+
+- What I've worked on:
+	Calculating cumulative explained variance of first 100 components
+	Cumulative explained variance plot
+	Performed PCA with 150 components 
+	Created PCA scatter plot without subtype labels and with the known subtype labels 
+	Compared different combinations of the first three principal components 
+
+- What problems I encountered:
+	The first 100 principal components explain only 67.61% of the total variance. I want 
+	to reach approx 70%, so I increased the number to 150.
+	I am still unsure if 150 components is the best choice for my research question, but 
+	this is a question for later. 
+	The PCA scatter plots show a huge overlap between the subtypes. I tried different 
+	combinations of the first three components to see if I could see any better 
+	separation.
+
+- What I learned:
+	How to calculate cumulative explained variance (with cumsum())
+	Difference between scree plot and cumulative explained variance. 
+	.transform() function 
+	PCA scatter plot only shows a small part of the total variation in my dataset
+
+- Which resources did I use:
+	Scikit-learn documentation: Principal Component Analysis
+	NumPy documentation: cumsum()
+	Pandas documentation 
+	Matplotlib documentation: scatter plots
 
 
 
+------------------------------------------------------------------
+
+05-12-26 
 
 
+- What I've worked on:
+	Created a three-dimensional PCA scatter plot using PC1, PC2 and PC3
+	Tried to make the matplotlib scatter plot interactive with Plotly 
+	Tried to interpret the initial PCA analysis 
+	Looked into the basic principles of K-means clustering
+
+- What problems I encountered:
+	I wanted my 3D plot to be interactive, had to go back and figure that out. 
+	Although the 3D scatter plot improved the visual seperation of the subtypes. There
+	is still al lot of overlap between the subtypes. I decided to look further into 
+	K-means clustering, but this is completely new to me. I need to understand how the 
+	algorithms work before starting the analysis. I have difficulty imagining how samples 
+	can be grouped based on 150 dimensions. 
+
+- What I learned:
+	How to create a three-dimensional scatter plot with Matplotlib 
+	How to create the interactive 3D scatter plot 
+	How to use Plotly 
+	Difference between PCA and clustering
+	How K-means clustering works (basic principles)
+
+- Which resources did I use:
+	Matplotlib documentation: 3D scatter plots 
+	Polly documentation: 3D scatter plots - styling markers
+	Scikit-learn documentation: K-means clustering 
 
 
+------------------------------------------------------------------
+
+06-12-26
+
+
+- What I've worked on:
+	Looked into methods for selecting the number of clusters 
+	Looked into the elbow method and the meaning of inertia 
+	Performed K-means clustering with 1 cluster and 2 clusters to compare inertia 
+	Performed K-means clustering with 10 clusters 
+	Created an elbow plot. 
+
+- What problems I encountered:
+	I am still unsure how many clusters I need to select. I don't want to automatically 
+	select five cluster because I know there is 5 different subtypes in my data.
+	I found it a little bit difficult to understand what inertia is. My first value was
+	around 15 million - didn't know if this was a good or a bad thing. 
+	The elbow plot that I made does not show a clear elbow point. The curve starts to 
+	flatten around three of four clusters, but I am still unsure which number to select. 
+	So, I need to find an extra method to make that final decision. 
+
+- What I learned:
+	How to import KMeans function from Scikit-learn 
+	How to select the numbers of clusters
+	How to fit a K-means model to my PCA results
+
+- Which resources did I use:
+	Scikit-learn documentation: K-means, Clustering 
  
