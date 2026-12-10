@@ -229,7 +229,7 @@ TEMPLATE:
 
 - Which resources did I use:
 	Matplotlib documentation: 3D scatter plots 
-	Polly documentation: 3D scatter plots - styling markers
+	Plotly documentation: 3D scatter plots - styling markers
 	Scikit-learn documentation: K-means clustering 
 
 
@@ -262,3 +262,156 @@ TEMPLATE:
 - Which resources did I use:
 	Scikit-learn documentation: K-means, Clustering 
  
+------------------------------------------------------------------
+
+07-12-26 
+
+- What I've worked on:
+	Performed silhouette analysis using 150 principal components 
+	Calculated the different score for 2 to 10 clusters 
+	Compared the results of silhouette analysis and elbow method
+	Looked more into how the 50 genes for this dataset were selected
+	Made a plan for further analysis: finish this baseline -> analysis on most variable 	genes -> analysis on PAM50 genes. 
+	
+- What problems I encountered:
+	All silhouette scores were low, with the highest score being 0.204 for 2 clusters
+	The elbow method and silhouette analysis suggest two different numbers of clusters, 
+	this makes it hard for me to select a suitable K. 
+	Started questioning if I made my baseline too extravagant. I still don't know whether
+	using all 20,000 genees and 150 principal components were the good approach for the 
+	clustering. However, I decided to use it to my advantage. I now know how everything 
+	works, so I'll apply it to other approaches.
+
+- What I learned:
+	kmeans.labels_ and silhouette scores
+	Differences between feature selection and dimensionality reduction 
+	Realized that completing a baseline analysis before changing the methodology might 
+	be the most reliable approach, so that future results can be compared better. 
+
+- Which resources did I use:
+	Scikit-learn documentation: silhouette_Score(), KMeans()
+	Supervised Risk Predictor of Breast Cancer Based on Intrinsic Subtypes (2009) Parker 	et al
+	UCSC Xena website
+
+------------------------------------------------------------------
+
+08-12-26 
+- What I've worked on:
+	Performed K-means clustering using 150 principal components for K=2 to K=5 
+	Visualized the different clusters using PCA scatter plots 
+	Compared the clusters with the known molecular subtypes using contingency tables
+	Finished the baseline analysis 
+	Calculated the variance of each gene and sorted the genes based on their variance 
+	Created a plot to investigate the distribution of gene variance. 
+	Selected the 2000 most variable genes for further analysis. 
+
+- What problems I encountered:
+	I was still unsure which numbers of clusters I should select. The silhouette analysis 	suggests that 2 clusters is the best option. However, I wanted to investigate whether 	selecting more clusters would reveal more differences between the molecular subtypes. 
+	I decided to look at the results for K=2 to K=5 instead of selecting only 1 K. 
+
+	Also had to figure out how to compare the clusters with the known molecular subtypes. 
+	The cluster labels do not directly correspond to the subtype labels. I decided to 
+	create contingency tables to see how the subtypes were distributed across the 
+	clusters.
+
+	Again, the results of the baseline made me question if using all the genes was a good
+	approach. I thought I would have time to think about it later. Not all genes are 
+	relevant for my research question. So, I selected the most variable genes and repeated
+	the analysis. This did not take a long time, since I did most things in the baseline. 
+
+	It was however difficult to see if selecting genes based on their variance was the 
+	best approach. Genes with a high variance do not necessarily contain the most
+	relevant information to distinguish subtypes. On the other hand, I did want to 
+	perform feature selection without using the known subtype information. 
+
+	I also had difficulty with deciding how many genes to select. I created a plot of 
+	the sorted variance, but there was no clear cut-off point. The curve becomes more
+	gradual around 2000 genes, so I decided to use this for now. But I am highly aware 
+	that a different number of genes might influence my results. 
+
+- What I learned:
+	pd.crosstab() to compare my results to known molecular subtypes. 
+	How to calculate and sort the variance of each gene 
+	Looked into performing feature selection based on variance
+
+- Which resources did I use:
+	Pandas documentation - pandas.crosstab()
+	Pandas documentation - DataFrame.var, Series.sort_values()
+	Scikit-learn documentation - KMeans()
+	Scikit-learn documentation - Principal Component Analysis 
+	Matplotlib documentation 
+	Parker et al. (2009) - Supervised risk predictor of breast cancer based on intrinsic 
+	subtypes 
+------------------------------------------------------------------
+
+09-12-26 
+- What I've worked on:
+	Perfomed PCA using the 2000 most variable genes
+	Created a cumulative explained variance plot and a scree plot
+	Selected 20 PCs for further analysis 
+	Created PCA scatter plots and an interactive 3D scatter plot
+	Elbow method and silhouetten analysis (again)
+	Performed clustering for K=2 to K=5
+
+- What problems I encountered:
+	Same problem as baseline: how many principal components to select?? I first wanted to 
+	reach 70% cumulative explained variance (that is what I aimed for in baseline), but 
+	the scree plot started to flatten around 20 PCs, and together the explain 50.24% 
+	of the variance in the selected genes. 
+
+	So, then I started questioning if I should still aim for the 70%. A higher percentage 
+	does not necessarily mean that the molecular subtypes will be better separated. Adding 
+	more PCs might also introduce variation that is not relevant to the research question. 
+	So I had to focus more on the scree plot instead of trying to reach a specific 
+	percentage. 
+
+	When looking into the PCA scatter plots, some subtypes were again easier to 
+	distinguish than others, but the plots only show two or three PCs. The clustering 
+	is performed using all 20 PCs. The silhouette analysis suggested again that 2 clusters
+	was the best option. However, when I compared the results, I noticed that 4 clusters
+	showed additional separation of some subtypes. This confused me a bit. 
+
+- What I learned:
+	Higher silhouette score does not necessarily mean that the clusters correspond to 
+	the known subtypes. 
+
+- Which resources did I use:
+	Scikit-learn documentation - Principal Component Analysis 
+	Scikit-learn documentation - KMeans
+	Scikit-learn documentation -  Clustering, Demonstration of K-means assumptions 
+	Scikit-learn documentation - silhouette_score  
+	Matplotlib documentation - subplots 
+------------------------------------------------------------------
+
+10-12-26 
+
+- What I've worked on:
+	Interpreted final results of analysis 
+	Looked further into the PAM50 genes
+	Looked into limitations of PCA and K-means clustering 
+	Reconsidered some questionable methodological choices I made throughout the project
+	Reorganized Jupyter Notebook - removed unnecessary code and plots. 
+
+	I decided to keep the baseline analysis in a separate Jupyter Notebook instead of 
+	removing it completely 
+
+- What problems I encountered:
+	I am still questioning whether selecting the 2000 most variable genes was the best
+	approach. I looked further into the PAM50 genes, but I already knew that these 
+	genes were not selected because of their high variance. They were selected because 
+	of their ability to distinguish between the breast cancer subtypes. So, it made me 	think a little bit about the difference in my approach and the PAM50
+	approach. I selected genes without using the known subtype information. This means 
+	I might have excluded genes that were important.
+
+	I also started questioning if I should've quickly repeat my analysis but then with 
+	different numbers of genes. This would have allowed me to investigated how much the 
+	number of selected genes influences the PCA and the clustering results. But I did not
+	have time anymore.
+
+- What I learned:
+	Limitations of PCA and K-means clustering 
+	PAM50 approach- and the differences with my approach 
+
+- Which resources did I use:
+	Style Guide Scientific Programming
+
